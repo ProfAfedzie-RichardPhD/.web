@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prof. Richard Afedzie, Ph.D. — Professional Profile</title>
+  <meta name="description" content="Prof. Richard Afedzie — Associate Professor & Dean, Head of Dept. of Management Studies. Distinguished Professor, Researcher, Academic Leader." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#002d62;
+      --ivory:#f7f6f3;
+      --gold:#caa43a;
+      --accent:#0077b6;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.75);
+      --shadow: rgba(16,24,40,0.08);
+    }
+
+    /* reset & global */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      color:#0b1530;
+      background: linear-gradient(180deg, #eaf3ff 0%, var(--ivory) 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      flex-direction:column;
+      align-items:stretch;
+    }
+
+    /* decorative subtle background */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(0,119,182,0.03) 0, transparent 14%),
+        radial-gradient(circle at 90% 85%, rgba(0,45,98,0.02) 0, transparent 18%),
+        linear-gradient(180deg, rgba(255,255,255,0.25), rgba(255,255,255,0));
+      pointer-events:none;
+      z-index:0;
+    }
+
+    /* header / nav */
+    header {
+      position:sticky;
+      top:0;
+      z-index:40;
+      padding:18px 28px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.45));
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(2,6,23,0.04);
+    }
+    .brand { display:flex; flex-direction:column; gap:2px; z-index:2; }
+    .brand h1 { margin:0; font-family:Merriweather,serif; font-weight:700; color:var(--navy); font-size:1.05rem; }
+    .brand .tag { font-size:.86rem; color:var(--muted); font-weight:500; }
+
+    nav { display:flex; gap:12px; align-items:center; }
+    nav a {
+      color:var(--navy);
+      text-decoration:none;
+      font-weight:600;
+      padding:8px 10px;
+      border-radius:8px;
+      transition:background .18s ease, color .18s ease, transform .12s ease;
+      font-size:.95rem;
+    }
+    nav a:hover { background: rgba(0,119,182,0.06); transform:translateY(-2px); }
+
+    
+
+    /* layout */
+    .page-wrap { width:92%; max-width:1180px; margin:34px auto 80px; display:flex; gap:36px; align-items:flex-start; z-index:2; }
+    @media (max-width:1024px){ .page-wrap{width:94%} }
+    @media (max-width:900px){ .page-wrap{flex-direction:column; margin:18px auto 60px; gap:20px} }
+
+    /* left column - larger image */
+    .left-col { flex:0 0 42%; display:flex; align-items:flex-start; justify-content:center; }
+    @media (max-width:900px){ .left-col { flex:1 1 auto; } }
+    .photo-frame {
+      width:100%;
+      max-width:520px;
+      padding:12px;
+      border-radius:16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+      box-shadow: 0 18px 40px rgba(6,21,60,0.10);
+      border:1px solid rgba(2,6,23,0.04);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:transform .36s cubic-bezier(.2,.9,.2,1), box-shadow .36s ease;
+    }
+    .photo-frame:hover{ transform:translateY(-6px) scale(1.01); box-shadow:0 28px 64px rgba(6,21,60,0.12); }
+    .photo-frame img{
+      width:115%;
+      height:auto;
+      max-height:640px;
+      object-fit:cover;
+      border-radius:12px;
+      display:block;
+    }
+
+    /* right column - hero (exec card) and cascade below */
+    .right-col { flex:1 1 58%; display:flex; flex-direction:column; gap:18px; align-items:stretch; }
+    .hero {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+      border-radius:14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.92));
+      border:1px solid rgba(2,6,23,0.04);
+      box-shadow:0 12px 30px var(--shadow);
+      transition:transform .28s ease, box-shadow .28s ease;
+    }
+    .hero:hover { transform:translateY(-4px); box-shadow:0 22px 52px rgba(6,21,60,0.12); }
+    .hero-inner { width:100%; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center; }
+    .hero h2 { margin:0; font-family:Merriweather,serif; font-size:1.35rem; color:var(--navy); letter-spacing:0.2px; }
+    .hero .tagline { font-weight:600; color:var(--muted); font-size:.95rem; }
+    .hero .description {
+      margin-top:6px;
+      font-family:Merriweather,serif;
+      color: #09203a;
+      max-width:900px;
+      line-height:1.65;
+      font-size:1rem;
+      background: linear-gradient(90deg, rgba(0,119,182,0.06), rgba(250,250,250,0.6));
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid rgba(0,119,182,0.06);
+      box-shadow: 0 6px 18px rgba(0,119,182,0.03);
+      transition:box-shadow .28s ease, transform .28s ease;
+    }
+    /* keep description visible while scrolling on wide screens */
+    @media (min-width:900px){
+      .hero .description { position:sticky; top:110px; z-index:6; }
+    }
+
+    /* cascade stack (the remaining cards) */
+    .cascade { margin-top:8px; display:flex; flex-direction:column; gap:18px; }
+    .cascade-card {
+      background:var(--card);
+      border-radius:12px;
+      padding:16px 18px;
+      border:1px solid rgba(2,6,23,0.04);
+      box-shadow:0 10px 28px var(--shadow);
+      transition:transform .26s cubic-bezier(.2,.9,.2,1), box-shadow .26s ease, filter .26s ease;
+      overflow:visible;
+    }
+    .cascade-card:hover { transform:translateY(-6px) rotate(-.4deg); box-shadow:0 28px 64px rgba(6,21,60,0.12); filter:brightness(1.02); }
+    .cascade-card h3 { margin:0 0 8px 0; font-family:Merriweather,serif; color:var(--navy); font-size:1.02rem; }
+    .cascade-card p, .cascade-card li { font-family:Merriweather,serif; color:#0d2136; font-size:0.98rem; line-height:1.6; }
+
+    .timeline { display:grid; gap:10px; }
+    .timeline-item { padding:8px 10px; border-left:3px solid rgba(0,119,182,0.08); background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.98)); border-radius:6px; }
+
+    /* small helper styles */
+    .muted { color:var(--muted); font-size:.92rem; }
+    .small-list { margin:6px 0 0 0; padding-left:18px; }
+    .tag { display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(0,119,182,0.06); color:var(--navy); font-weight:600; margin-right:8px; font-size:.85rem; }
+
+    /* footer */
+    footer { margin-top:40px; padding:18px; text-align:center; color:var(--muted); background:transparent; }
+
+    /* reveal animation */
+    .reveal { opacity:0; transform:translateY(10px); transition:opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+
+    /* responsive tweaks */
+    @media (max-width:640px){
+      .hero h2 { font-size:1.15rem; }
+      .photo-frame img{ width:100%; }
+      .left-col { order:2; }
+      .right-col { order:1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" aria-label="branding">
+      <h1>Prof. Richard Afedzie, Ph.D.</h1>
+      <div class="tag">Associate Professor &amp; Dean — Head, Department of Management Studies</div>
+    </div>
+
+    <nav aria-label="primary navigation">
+      <a href="#about">About</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#education">Education</a>
+      <a href="#publications">Publications</a>
+      <a href="#chapters">Book Chapters</a>
+      <a href="#conferences">Conferences</a>
+      
+    </nav>
+  </header>
+
+  <div class="page-wrap">
+
+    <div class="left-col">
+      <figure class="photo-frame reveal">
+        <!-- Place your high-resolution JPEG at images/profile.jpg or update the src -->
+        <img src="profile.jpg" alt="Profile photo of Prof. Richard Afedzie" loading="lazy">
+      </figure>
+    </div>
+
+    <div class="right-col">
+      <div class="hero reveal" id="about" aria-labelledby="about-title">
+        <div class="hero-inner">
+          <h2 id="about-title">Prof. Richard Afedzie, Ph.D.</h2>
+          <div class="tagline">Distinguished Professor | Researcher | Academic Leader</div>
+
+          <div class="description" role="region" aria-label="executive description">
+            Associate Professor of Human Resource Development with over 20 years of international teaching and research experience across the United States and Ghana. Recognized for expertise in Organizational Development, Human Resource Management, and Strategic Leadership. Demonstrates strong academic leadership as Dean and Department Head, fostering innovation, research excellence, and institutional growth.
+          </div>
+        </div>
+      </div>
+
+      <div class="cascade">
+
+        <!-- Academic Leadership & Teaching Experience (placed beneath hero as requested) -->
+        <article class="cascade-card reveal" id="leadership">
+          <h3>Academic Leadership &amp; Teaching Experience</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <strong>2024 – Present</strong> &nbsp;|&nbsp; Associate Professor, Pentecost University
+              <ul class="small-list">
+                <li>Teaching postgraduate and undergraduate courses in Change Management, Organizational Development, and Leadership.</li>
+                <li>Mentoring students in research, career development, and academic growth.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <strong>2021 – 2024</strong> &nbsp;|&nbsp; Senior Lecturer, Pentecost University
+              <ul class="small-list">
+                <li>Coordinated teaching and curriculum development in Management Studies.</li>
+                <li>Supervised Master’s dissertations and engaged in faculty governance.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <strong>2018 – 2021</strong> &nbsp;|&nbsp; Lecturer, Pentecost University
+              <ul class="small-list">
+                <li>Designed and delivered courses in Human Relations, Strategic Leadership, and Organizational Behaviour.</li>
+                <li>Mentored students on personal and professional growth.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <strong>2014 – 2017</strong> &nbsp;|&nbsp; Assistant Professor of Business Administration, University of Texas at Tyler
+              <ul class="small-list">
+                <li>Taught Principles of Management and Professional Ethics (online and in-person).</li>
+                <li>Conducted research in Human Resources and Organizational Behaviour.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <strong>2007 – 2010</strong> &nbsp;|&nbsp; Lecturer, University of North Texas
+              <ul class="small-list">
+                <li>Taught PADM 3035 – Public Policy and PADM 3420 – Bureaucracy in Public Policy.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <strong>2000 – 2005</strong> &nbsp;|&nbsp; Advancement Development Coordinator, East Stroudsburg University
+              <ul class="small-list">
+                <li>Managed institutional donor databases and reporting.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Education -->
+        <article class="cascade-card reveal" id="education">
+          <h3>Education</h3>
+          <ul class="small-list">
+            <li><strong>2012 – 2015</strong> — Ph.D., Human Resource Development, University of Texas at Tyler (Organizational Development &amp; Change Management)</li>
+            <li><strong>2011 – 2012</strong> — M.Sc., Human Resource Development, University of Texas at Tyler</li>
+            <li><strong>2007 – 2011</strong> — M.Sc., Interdisciplinary Studies, University of North Texas (Emergency Management &amp; Public Policy)</li>
+            <li><strong>2003 – 2005</strong> — M.A., Political Science, East Stroudsburg University of Pennsylvania (Comparative Politics &amp; International Relations)</li>
+            <li><strong>1997 – 2000</strong> — B.A., Geography &amp; History, University of Science and Technology, Kumasi</li>
+          </ul>
+        </article>
+
+        <!-- Selected Publications -->
+        <article class="cascade-card reveal" id="publications">
+          <h3>Selected Publications</h3>
+          <ul class="small-list">
+            <li>Afedzie, R., Gyimah, O. A. (2024). Seeing the downside of rotational shift work in employees’ well-being: Korean Journal of Physiology and Pharmacology.</li>
+            <li>Onyina, P.A. & Afedzie, R. (2023). Unethical Use of Information Technology in Higher Educational Institutions. Interdisciplinary Journal of Virtual Learning in Medical Sciences.</li>
+            <li>Afedzie, R., Owiredu, A., Obuobisa-Darko, T. (2023). Hybrid Working in Ghanaian Public and Private Sector. Central European Management Journal.</li>
+            <li>Afedzie, R. & McEntire, D. A. (2010). Rethinking disasters by design. Disaster Prevention and Management.</li>
+          </ul>
+        </article>
+
+        <!-- Book Chapters & Edited Works -->
+        <article class="cascade-card reveal" id="chapters">
+          <h3>Book Chapters &amp; Edited Works</h3>
+          <ul class="small-list">
+            <li>Afedzie, R. (2024). The Impact of Innovative Strategies on a Small-Scale Service Industry in Ghana. IGI-Global. DOI: 10.4018/979-8-3693-2019-8.ch020.</li>
+            <li>Afedzie, R., Atteku-Boateng, H. & Appau-Baffour, L. (2024). Rethinking Entrepreneurial Reskilling in an Era of Industry 4.0. IGI-Global. DOI:10.4018/979-8-3693-0612-3.ch010.</li>
+            <li>Afedzie, R., Quansah, F. & Atta-Panin, J. (2021). Key challenges to data management in the fourth industrial revolution. DOI: 10.4018/978-1-7998-7740-0.ch005.</li>
+          </ul>
+        </article>
+
+        <!-- Conferences & Presentations -->
+        <article class="cascade-card reveal" id="conferences">
+          <h3>Conferences &amp; Presentations</h3>
+          <ul class="small-list">
+            <li>Afedzie, R. & Atieku-Boateng (2023). Harnessing the power of ChatGPT for personalized learning and teaching experience. Kwame Nkrumah University of Science and Technology, Ghana.</li>
+            <li>Afedzie, R. (2019). Pedagogical Leadership in Africa. Swiss Spirit &amp; Alisa Hotel, Accra.</li>
+            <li>Afedzie, R. (2016). Interpersonal interactions and organizational culture. Academy of Human Resource Development, Jacksonville, FL.</li>
+          </ul>
+        </article>
+
+      </div> <!-- .cascade -->
+    </div> <!-- .right-col -->
+
+  </div> <!-- .page-wrap -->
+
+  <footer>
+  <div class="muted">
+    Contact:
+    <a href="mailto:rafedzie@pentvars.edu.gh">rafedzie@pentvars.edu.gh</a>
+    &nbsp; • &nbsp;
+    <a href="https://www.linkedin.com/in/richard-afedzi-phd-4838a19a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+  <div style="margin-top:8px;font-size:.92rem;color:var(--muted)">
+    &copy; 2025 Prof. Richard Afedzie
+  </div>
+</footer>
+
+
+  <script>
+    (function () {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      // smooth nav focus outline for keyboard users
+      document.querySelectorAll('nav a').forEach(a => {
+        a.addEventListener('focus', () => a.style.outline = '3px solid rgba(0,119,182,0.18)');
+        a.addEventListener('blur', () => a.style.outline = 'none');
+      });
+    })();
+  </script>
+</body>
+</html>
